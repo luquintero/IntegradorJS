@@ -12,12 +12,12 @@ const checkoutButton = document.getElementById('checkout');
 let products = [];
 let cart = [];
 
-// Inicializar
-document.addEventListener('DOMContentLoaded', function() {
+// Init
+function init() {
     loadProducts();
     setupEventListeners();
     loadCartFromStorage();
-});
+}
 
 // Event listeners principales
 function setupEventListeners() {
@@ -302,3 +302,5 @@ document.getElementById("contactForm").addEventListener("submit", function(e) {
 
     document.getElementById("contactForm").reset();
 });
+
+init();
