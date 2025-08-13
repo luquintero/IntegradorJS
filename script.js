@@ -59,10 +59,14 @@ function createProductCard(product) {
         <img src="${product.image}" alt="${product.title}" class="product-img" loading="lazy">
         <h3>${product.title}</h3>
         <p class="product-price">$${product.price.toFixed(2)}</p>
-        <button class="add-to-cart" onclick="addToCart(${product.id})">
+        <button class="add-to-cart">
             Agregar al Carrito
         </button>
     `;
+
+    const addButton = productDiv.querySelector('.add-to-cart');
+    addButton.addEventListener('click', () => addToCart(product.id));
+
     return productDiv;
 }
 
