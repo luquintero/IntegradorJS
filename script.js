@@ -9,6 +9,9 @@ const cartTotal = document.getElementById('cartTotal');
 const categoryFilter = document.getElementById('categoryFilter');
 const checkoutButton = document.getElementById('checkout');
 
+let products = [];
+let cart = [];
+
 // Inicializar
 document.addEventListener('DOMContentLoaded', function() {
     loadProducts();
@@ -16,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
     loadCartFromStorage();
 });
 
-// Event listeners
+// Event listeners principales
 function setupEventListeners() {
     cartButton.addEventListener('click', toggleCart);
     closeCart.addEventListener('click', toggleCart);
@@ -29,9 +32,17 @@ function setupEventListeners() {
             toggleCart();
         }
     });
+
+    // Delegación de eventos para agregar productos al carrito
+    productList.addEventListener('click', (e) => {
+        if (e.target.classList.contains('add-to-cart')) {
+            const productId = Number(e.target.dataset.id);
+            addToCart(productId);
+        }
+    });
 }
 
-// Lista de productos
+// Cargar productos
 async function loadProducts() {
     try {
         const response = await fetch('https://fakestoreapi.com/products');
@@ -42,6 +53,7 @@ async function loadProducts() {
     }
 }
 
+// Mostrar productos
 function displayProducts(productsToShow) {
     productList.innerHTML = '';
     
@@ -51,7 +63,7 @@ function displayProducts(productsToShow) {
     });
 }
 
-// Product card
+// Crear tarjeta de producto
 function createProductCard(product) {
     const productDiv = document.createElement('div');
     productDiv.className = 'product'; 
@@ -59,18 +71,14 @@ function createProductCard(product) {
         <img src="${product.image}" alt="${product.title}" class="product-img" loading="lazy">
         <h3>${product.title}</h3>
         <p class="product-price">$${product.price.toFixed(2)}</p>
-        <button class="add-to-cart">
+        <button class="add-to-cart" data-id="${product.id}">
             Agregar al Carrito
         </button>
     `;
-
-    const addButton = productDiv.querySelector('.add-to-cart');
-    addButton.addEventListener('click', () => addToCart(product.id));
-
     return productDiv;
 }
 
-// Agregar producto al carrito
+// Agregar al carrito
 function addToCart(productId) {
     const product = products.find(p => p.id === productId);
     if (!product) return;
@@ -91,14 +99,14 @@ function addToCart(productId) {
     showAddToCartAnimation();
 }
 
-// Remover producto del carrito
+// Remover producto
 function removeFromCart(productId) {
     cart = cart.filter(item => item.id !== productId);
     updateCart();
     saveCartToStorage();
 }
 
-// Actualizar cantidad en el carrito
+// Actualizar cantidad
 function updateQuantity(productId, newQuantity) {
     if (newQuantity <= 0) {
         removeFromCart(productId);
@@ -113,6 +121,7 @@ function updateQuantity(productId, newQuantity) {
     }
 }
 
+// Actualizar carrito
 function updateCart() {
     updateCartCount();
     updateCartItems();
@@ -138,7 +147,7 @@ function updateCartItems() {
     });
 }
 
-// Crear item en el carrito
+// Crear item del carrito
 function createCartItem(item) {
     const cartItemDiv = document.createElement('div');
     cartItemDiv.className = 'cart-item';
@@ -148,28 +157,38 @@ function createCartItem(item) {
             <h4>${item.title}</h4>
             <p class="cart-item-price">$${item.price.toFixed(2)}</p>
             <div class="quantity-controls">
-                <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                <button class="quantity-btn decrease-btn" data-id="${item.id}">-</button>
                 <span class="quantity-display">${item.quantity}</span>
-                <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                <button class="quantity-btn increase-btn" data-id="${item.id}">+</button>
             </div>
         </div>
-        <button class="remove-item" onclick="removeFromCart(${item.id})">×</button>
+        <button class="remove-item" data-id="${item.id}">×</button>
     `;
+
+    const decreaseBtn = cartItemDiv.querySelector('.decrease-btn');
+    decreaseBtn.addEventListener('click', () => updateQuantity(item.id, item.quantity - 1));
+
+    const increaseBtn = cartItemDiv.querySelector('.increase-btn');
+    increaseBtn.addEventListener('click', () => updateQuantity(item.id, item.quantity + 1));
+
+    const removeBtn = cartItemDiv.querySelector('.remove-item');
+    removeBtn.addEventListener('click', () => removeFromCart(item.id));
+
     return cartItemDiv;
 }
 
-// Total carrito
+// Total del carrito
 function updateCartTotal() {
     const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     cartTotal.textContent = total.toFixed(2);
 }
 
-//Toggle
+// Toggle carrito
 function toggleCart() {
     cartSidebar.classList.toggle('open');
 }
 
-// Filtrar por categoria
+// Filtrar por categoría
 function filterProducts() {
     const selectedCategory = categoryFilter.value;
     
@@ -183,7 +202,7 @@ function filterProducts() {
     }
 }
 
-// Guardar carrito en localStorage
+// Guardar en localStorage
 function saveCartToStorage() {
     localStorage.setItem('vibraStoreCart', JSON.stringify(cart));
 }
@@ -196,7 +215,7 @@ function loadCartFromStorage() {
     }
 }
 
-// Producto agregado
+// Animación producto agregado
 function showAddToCartAnimation() {
     const notification = document.createElement('div');
     notification.className = 'cart-notification';
@@ -226,7 +245,6 @@ function checkout() {
     const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
     
     if (confirm(`¿Confirmar compra de ${itemCount} productos por $${total.toFixed(2)}?`)) {
-       
         alert('¡Compra realizada con éxito! Gracias por tu compra.');
         cart = [];
         updateCart();
@@ -253,7 +271,7 @@ document.querySelectorAll('nav ul li a').forEach(link => {
     });
 });
 
-// Validar Formulario 
+// Validar formulario
 document.getElementById("contactForm").addEventListener("submit", function(e) {
     e.preventDefault(); 
 
