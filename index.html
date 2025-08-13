@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Vibra Store</title>
+</head>
+<body>
+    <header>
+        <div class="logo">VS</div>
+        <nav>
+            <ul id="menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">Sobre Vibra</a></li>
+                <li><a href="#products">Productos</a></li>
+                <li><a href="#contact">Contacto</a></li>
+                <li class="cart-icon-container">
+                    <a href="#" id="cartButton">🛒 <span id="cartCount">0</span></a>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">&#9776;</div>
+        </nav>
+    </header>
+    <main>
+		<section id="hero">
+		  <div class="hero-info">
+			<h1>
+			  Bienvenido a nuestra tienda
+			</h1>
+			<p>Encuentra la mejor indumentaria aquí.</p>
+			<button><a href="#products">Comprar ahora</a></button>
+		  </div>
+		</section>
+	</main>	
+
+		<section id="about">
+			<div class="intro-about">
+				<h2>Sobre Vibra</h2>
+				<div class="resumen">
+					<p>En Vibra creemos que la ropa no es solo algo que usas, es la energía que llevas puesta. Diseñamos prendas que combinan estilo, comodidad y actitud para que te expreses sin límites. Inspirados en la calle, el arte y la vida real, cada colección busca que sientas tu propia vibra y la hagas brillar.</p>
+				</div>
+			</div>
+        </section>
+
+    <section id="products">
+        <h2>Productos</h2>
+        <div id="filters">
+            <select id="categoryFilter">
+                <option value="">Todas las categorías</option>
+                <option value="men's clothing">Ropa de Hombre</option>
+                <option value="women's clothing">Ropa de Mujer</option>
+                <option value="jewelery">Joyería</option>
+                <option value="electronics">Electrónica</option>
+            </select>
+        </div>
+        <div id="productList"></div>
+    </section>
+
+    <section id="contact">
+			<h2>Contacto</h2>
+			<div class="bloque-contacto">
+					<form id="contactForm">
+						<div>Nombre y Apellido <input type="text" id="name"></div>
+						<div>Email <input type="text" id="email" name="email"></div>
+						<div>Mensaje <textarea id="message"></textarea></div>
+						<div><button class="submit" type="submit">Enviar</button></div>
+                        <div id="formMessage"></div>
+					</form>
+			</div>
+	</section>
+
+    <footer>
+        <p>&copy; 2025 Vibra Store. Todos los derechos reservados.</p>
+    </footer>
+
+   <!-- Carrito Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button id="closeCart" class="close-cart">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-items-container">
+            <!-- Los items del carrito se generarán dinámicamente aquí -->
+            <p class="empty-cart" style="display: none;">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-summary">
+            <div class="cart-total-container">
+                <p class="cart-total-text">Total: $<span id="cartTotal">0.00</span></p>
+            </div>
+            <button id="checkout" class="checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+    <!-- Overlay para el carrito -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
